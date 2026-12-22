@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+const { project: p, eager = false } = Astro.props;
+---
+<div class:list={['pv', `pv-${p.layout}`]} style={`--tint:${p.tint}`}>
+  <Image class="pv-d" src={p.desktop} alt={`${p.name}, shown on a computer`} widths={p.layout === 'form' ? [400, 620] : [640, 1000, 1600]} sizes={p.layout === 'form' ? '(min-width:800px) 24vw, 50vw' : '(min-width:800px) 45vw, 85vw'} loading={eager ? 'eager' : 'lazy'} />
+  <Image class="pv-m" src={p.phone} alt={`${p.name}, shown on a phone`} widths={[240, 480]} sizes="(min-width:800px) 13vw, 26vw" loading={eager ? 'eager' : 'lazy'} />
+</div>

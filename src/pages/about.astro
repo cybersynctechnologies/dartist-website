@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoMark from '../components/PhotoMark.astro';
+import BookButton from '../components/BookButton.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Photo from '../components/Photo.astro';
+const steps = [
+  ['You book a call', 'Pick a time that suits you. It’s free.'],
+  ['We look you up', 'Before we talk, Ali checks what customers see when they search for you.'],
+  ['You see what to fix', 'On the call, he shows you what he found and what he’d fix first.'],
+  ['You get a price in writing', 'If it’s a good fit, we send the price. Work starts only after you say yes.'],
+];
+---
+<Base title="About | D’Artist" description="D’Artist is a digital agency for service businesses. One team, and you deal with Ali.">
+  <section class="page-hero red"><PhotoMark class="page-photo" name="woodshop" alt="A woodworker at his bench" eager /><div class="wrap"><h1 class="h-xl" data-lines>One team, and you deal with Ali</h1><p class="lead">D’Artist is a digital agency for service businesses.</p></div></section>
+  <section class="wrap about-split">
+    <div class="collage">{[["groomer","A groomer trimming a small dog"],["landscaper","A landscaper trimming a lawn"],["mechanic","A mechanic working on an engine"],["dentist","A dentist talking with a patient"]].map(([n, a]) => <Photo name={n} alt={a} sizes="(min-width:900px) 24vw, 45vw" max={900} />)}</div>
+    <div class="about-text">
+      <h2 class="h-lg">Good work should be easy to find</h2>
+      <p>You could be the best in town at what you do. But if people can’t see that when they look you up, they call someone else.</p>
+      <p>Most owners don’t have time to fix that. You’re with customers all day. The website, the listing and the posts wait for a free weekend that never comes.</p>
+      <p>So we take care of all of it. We build the website, set up the Google listing, post your work, run your ads and make sure every message gets an answer.</p>
+      <p>We’re based in Kolkata, India, and we work with you by phone, video and message. You talk to Ali from the first call onward, not to a different person each time.</p>
+      <BookButton />
+    </div>
+  </section>
+  <section class="steps"><div class="wrap"><div class="sec-head"><h2 class="h-xl" data-lines>How it starts</h2></div><ol>{steps.map(([t, b]) => <li><h3>{t}</h3><p>{b}</p></li>)}</ol></div></section>
+  <CallToAction />
+</Base>

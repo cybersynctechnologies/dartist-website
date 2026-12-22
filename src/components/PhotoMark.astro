@@ -1,0 +1,6 @@
+---
+// A photo cut into the D’Artist apostrophe.
+import Photo from './Photo.astro';
+const { name, alt = '', class: cls, eager = false } = Astro.props;
+---
+<div class:list={['pmark', cls]}><Photo name={name} alt={alt} eager={eager} sizes="(min-width:800px) 40vw, 70vw" max={1400} /></div>

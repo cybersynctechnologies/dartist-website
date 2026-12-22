@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoMark from '../components/PhotoMark.astro';
+import BookButton from '../components/BookButton.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../config/site';
+---
+<Base title="Contact | D’Artist" description="Book a free call with D’Artist and pick a time in your time zone.">
+  <section class="page-hero navy"><PhotoMark class="page-photo" name="salon" alt="A stylist drying a customer’s hair" eager /><div class="wrap"><h1 class="h-xl" data-lines>Let’s talk about your business</h1><p class="lead">The quickest way is a call. You don’t need to prepare anything.</p></div></section>
+  <div class="wrap contact-grid">
+    <div class="red"><h2 class="h-lg">Book a free call</h2><p class="lead">Watch a short video first. Then choose: chat with Ali on WhatsApp or pick a time to talk.</p><BookButton label="Watch and book" tone="white" /></div>
+    <div class="alt"><h2 class="h-lg">Where we are</h2><address class="addr">D’Artist<br />Kolkata, India</address>
+      {site.contact.email ? <p>Quick question? <a class="link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p> : <p>We work with service businesses in the United States by phone, video and message. Calls are set in your time zone.</p>}</div>
+  </div>
+  <Faq />
+</Base>

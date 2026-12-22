@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoMark from '../components/PhotoMark.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { services } from '../data/services';
+---
+<Base title="Services | D’Artist" description="Websites, Google listing, social media, ads and automatic follow-up for service businesses.">
+  <section class="page-hero red"><PhotoMark class="page-photo" name="garage" alt="A workshop owner standing by his machines" eager /><div class="wrap"><h1 class="h-xl" data-lines>Start with what you need first</h1><p class="lead">Five things decide what people see when they look you up. We can do one of them or all of them.</p></div></section>
+  <div class="wrap svc-panels">{services.map((s) => <section class="svc-panel" id={s.id}>
+    <div class="svc-text"><h2 class="h-xl" data-lines>{s.name}</h2><p class="line">{s.line}</p><p>{s.body}</p><ul class="ticks">{s.items.map((i) => <li>{i}</li>)}</ul></div>
+    <div class="svc-vis" data-rise><ServiceVisual kind={s.visual} /></div>
+  </section>)}</div>
+  <CallToAction />
+</Base>

@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../config/site';
+import '../styles/booking.css';
+const settings = { unlockPercent: site.video.unlockPercent, submitUrl: site.form.submitUrl, calendar: site.calendar, whatsapp: site.contact.whatsapp, preview: site.publicPreview };
+const fields = [
+  { n: 'name', l: 'Your name', ac: 'name', req: 'Enter your name.' },
+  { n: 'business', l: 'Business name', ac: 'organization', req: 'Enter your business name, so Ali can look you up.' },
+  { n: 'location', l: 'City and state', ac: 'off', req: 'Enter the city and state you work in.' },
+  { n: 'phone', l: 'Phone number', ac: 'tel', type: 'tel', req: 'Enter a phone number with at least 10 digits.' },
+  { n: 'email', l: 'Email', ac: 'email', type: 'email', req: 'Enter an email address, like name@example.com.' },
+  { n: 'website', l: 'Website or Facebook page', ac: 'url', opt: true },
+];
+const options = [
+  { id: 'whatsapp', t: 'Chat on WhatsApp', d: 'Send Ali a message and talk there.' },
+  { id: 'call', t: 'Book a call', d: 'Pick a day and time that suits you.' },
+];
+---
+<Base title="Book a free call | D’Artist" description="Watch a short video, then chat with Ali on WhatsApp or book a free call." bare>
+  <div class="bk" data-booking data-settings={JSON.stringify(settings)}>
+    <section class="bk-top">
+      <Photo name="counter" class="bk-photo" eager />
+      <div class="wrap">
+        <h1 class="h-xl">Before you book a call, watch&nbsp;this</h1>
+        <p class="lead">It’s {site.video.lengthLabel}. Then you can chat with Ali or book your call.</p>
+        <div class="bk-video" id="video">
+          <video data-video controls playsinline preload="metadata" poster={site.video.poster} src={site.video.src} aria-label="Video: how D’Artist helps your business">
+            {site.video.captions && <track kind="captions" srclang="en" label="English" src={site.video.captions} default />}
+          </video>
+          <button class="bk-play" type="button" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2.5v15l13-7.5z"/></svg><span>Play the video</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap bk-body">
+      <section class="bk-options" data-options data-locked>
+        <h2 class="h-lg" tabindex="-1" data-title>These open when you finish the video</h2>
+        <p class="bk-status" data-status aria-live="polite">Skipped parts don’t count.</p>
+        <div class="opts">
+          {options.map((o) => <button class={`opt opt-${o.id}`} type="button" data-choose={o.id} aria-disabled="true" aria-pressed="false">
+            <span class="opt-fill" aria-hidden="true"></span>
+            <svg class="opt-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{o.id === 'call' ? <><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10.5h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></> : <path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5 5 16A8.4 8.4 0 1 1 20.5 11.6ZM8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>}</svg>
+            <span class="opt-text"><strong>{o.t}</strong><span>{o.d}</span></span>
+            <span class="opt-lock"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b data-pct>0%</b></span>
+          </button>)}
+        </div>
+      </section>
+
+      <section class="bk-step" id="details" data-details hidden>
+        <div class="bk-side"><h2 class="h-lg" tabindex="-1">Your details</h2><p>Ali uses these to look you up before you talk.</p>{site.publicPreview && <p><strong>This is a preview. Nothing you type is sent or saved.</strong></p>}</div>
+        <form novalidate data-form>
+          {fields.map((f) => <div class="field"><label for={f.n}>{f.l}{f.opt && <span> (optional)</span>}</label>
+            <input id={f.n} name={f.n} type={f.type ?? 'text'} autocomplete={f.ac} required={!f.opt} maxlength="200" data-msg={f.req} aria-describedby={f.opt ? undefined : `${f.n}-e`} />
+            {!f.opt && <p class="err" id={`${f.n}-e`}></p>}</div>)}
+          <div class="bk-send"><button class="btn btn-red" type="submit"><span data-submit-label>Continue</span></button>
+          <p>We’ll only use this to prepare for your call and contact you about it. <a href="/legal/#privacy">Privacy</a></p></div>
+          <div class="bk-fail" role="alert" data-fail hidden><p>We couldn’t send your details. Check your connection and try again, or go on without sending them.</p><button class="btn btn-navy" type="button" data-anyway><span>Go on anyway</span></button></div>
+        </form>
+      </section>
+
+      <section class="bk-step" id="time" data-time hidden>
+        <div class="bk-side"><h2 class="h-lg" tabindex="-1">Pick a time</h2><p data-thanks></p></div>
+        <div class="bk-cal" data-calendar></div>
+      </section>
+
+      <section class="bk-booked navy" data-booked hidden><h2 class="h-lg" tabindex="-1">You’re booked</h2><p class="lead">Ali will look you up before the call. Check your email for the details.</p><a class="btn btn-white" data-wa hidden target="_blank" rel="noopener"><span>Open WhatsApp</span></a></section>
+    </div>
+  </div>
+  <script>import '../scripts/booking/index.js';</script>
+</Base>

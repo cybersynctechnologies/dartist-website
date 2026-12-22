@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { name: string; alt?: string; sizes?: string; eager?: boolean; class?: string; max?: number }
+const { name, alt = '', sizes = '100vw', eager = false, class: cls, max = 2000 } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const src = all[`../assets/photos/${name}.jpg`].default;
+const widths = [480, 900, 1400, 2000].filter((w) => w <= Math.min(src.width, max));
+---
+<Image class:list={['photo', cls]} src={src} alt={alt} widths={widths} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />

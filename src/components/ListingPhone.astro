@@ -1,0 +1,28 @@
+---
+import Photo from './Photo.astro';
+---
+<div class="listing" data-listing data-state="before">
+  <div class="phone" role="img" aria-label="A phone showing a business listing. Before: no photos, no website, no hours. After: job photos, a website and a button to book.">
+    <div class="phone-screen" aria-hidden="true">
+      <div class="search"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="2"/></svg><span>your business name</span></div>
+      <div class="pics">
+        <div class="pic"><Photo name="salon" sizes="14rem" max={900} /></div>
+        <div class="pic"><Photo name="barber" sizes="14rem" max={900} /></div>
+        <div class="pic"><Photo name="counter" sizes="14rem" max={900} /></div>
+        <p class="nopics">No photos yet</p>
+      </div>
+      <p class="biz">Your Business</p>
+      <p class="swap"><span class="b">No description</span><span class="a">Cuts, color and styling</span></p>
+      <ul class="rows">
+        <li><span>Website</span><span class="swap"><b class="b">None</b><b class="a">Open</b></span></li>
+        <li><span>Hours</span><span class="swap"><b class="b">Not added</b><b class="a">Open today</b></span></li>
+        <li><span>Last post</span><span class="swap"><b class="b">Never</b><b class="a">This week</b></span></li>
+      </ul>
+      <div class="acts"><span>Call</span><span class="main">Book a time</span></div>
+    </div>
+  </div>
+  <div class="toggle" role="group" aria-label="What customers see">
+    <button type="button" data-set="before" aria-pressed="true">Before</button>
+    <button type="button" data-set="after" aria-pressed="false">After</button>
+  </div>
+</div>

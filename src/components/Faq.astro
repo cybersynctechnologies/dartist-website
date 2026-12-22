@@ -1,0 +1,11 @@
+---
+import { faqs } from '../data/faq';
+---
+<section class="faq navy">
+  <div class="wrap faq-grid">
+    <h2 class="h-xl" data-lines>Good<br />questions</h2>
+    <div class="faq-list">
+      {faqs.map((f) => <details name="faq"><summary><span>{f.q}</span><i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoMark from '../components/PhotoMark.astro';
+import ProjectVisual from '../components/ProjectVisual.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { projects } from '../data/work';
+---
+<Base title="Sample projects | D’Artist" description="Sample websites and booking pages that show the design and build quality you can expect from D’Artist.">
+  <section class="page-hero navy"><PhotoMark class="page-photo" name="laptop" alt="A business owner checking her phone at a desk" eager /><div class="wrap"><h1 class="h-xl" data-lines>Sample projects</h1><p class="lead">See the level of design and detail you can expect, on a computer and on a phone.</p></div></section>
+  <div class="note-band"><p class="wrap">These are sample projects, not a list of D’Artist clients. They come from different industries. Yours will be built around your service, your photos and your area.</p></div>
+  <div class="wrap">{projects.map((p, i) => <article class="proj" id={p.id}>
+    <ProjectVisual project={p} eager={i === 0} />
+    <div class="proj-text"><div><h2 class="h-lg">{p.name}</h2><p class="tag">Sample project, {p.type.toLowerCase()}</p></div><p>{p.body}</p><p><strong>For your business:</strong> {p.useful}</p></div>
+  </article>)}</div>
+  <CallToAction />
+</Base>

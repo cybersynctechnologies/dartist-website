@@ -1,0 +1,16 @@
+---
+import Photo from './Photo.astro';
+const { kind } = Astro.props;
+const bg = { website: 'counter', listing: 'cleaner', social: 'barber', ads: 'trainer', followup: 'wrench' }[kind as string]!;
+const s = '(min-width:800px) 45vw, 90vw';
+---
+<div class={`sv sv-${kind}`} aria-hidden="true">
+  <Photo name={bg} sizes={s} class="sv-bg" max={1400} />
+  <div class="sv-ui">
+  {kind === 'website' && <div class="sv-browser"><div class="bar"><i></i><i></i><i></i></div><div class="site"><Photo name="salon" sizes="30vw" max={900} /><div><strong>Good hair days start here.</strong><span class="cta">Book a visit</span></div></div></div>}
+  {kind === 'listing' && <div class="card"><Photo name="room" sizes="15vw" max={480} /><div><strong>Your Cleaning Business</strong><span>Open today</span><div class="row"><span class="cta">Call</span><span class="cta alt">Website</span></div></div></div>}
+  {kind === 'social' && <div class="sv-grid">{['groomer', 'spa', 'mechanic', 'dentist'].map((n) => <Photo name={n} sizes="22vw" max={480} />)}</div>}
+  {kind === 'ads' && <div class="sv-ad"><small>Sponsored</small><Photo name="trainer" sizes="30vw" max={900} /><strong>Start training near you.</strong><div><span>Your Gym</span><span class="cta">Book a time</span></div></div>}
+  {kind === 'followup' && <div class="sv-thread"><p class="in">Hi, can you look at my brakes this week?</p><p class="out">Yes, we can. Would Thursday at 10 work?</p><p class="in">Perfect.</p><p class="note">Booked for Thursday, 10:00 AM</p></div>}
+  </div>
+</div>

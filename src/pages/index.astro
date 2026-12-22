@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import BookButton from '../components/BookButton.astro';
+import Photo from '../components/Photo.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
+import ListingPhone from '../components/ListingPhone.astro';
+import ProjectVisual from '../components/ProjectVisual.astro';
+import Faq from '../components/Faq.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { projects } from '../data/work';
+import { services } from '../data/services';
+const slides = [['hero', 'handymen'], ['salon', 'salons'], ['wrench', 'garages'], ['groomer', 'pet groomers'], ['cleaner', 'cleaners']];
+const rows = [
+  [['saw', 'Carpenters'], ['salon', 'Hair salons'], ['landscaper', 'Landscapers'], ['dentist', 'Dentists'], ['mechanic', 'Garages'], ['spa', 'Spas']],
+  [['trainer', 'Gyms and trainers'], ['pipes', 'Plumbers'], ['groomer', 'Pet groomers'], ['painter', 'Painters'], ['cleaner', 'Cleaners'], ['barber', 'Barbers']],
+];
+const peek: Record<string, string> = { website: 'counter', google: 'cleaner', social: 'barber', ads: 'trainer', 'follow-up': 'wrench' };
+const cards = [['laptop', 'Ask the ads agency.', 'The web designer'], ['counter', 'The website is too slow.', 'The ads agency'], ['barber', 'Nobody sent me photos.', 'The social media person'], ['owner', 'Who has the password?', 'The Google expert']];
+const promises = [
+  ['The price is in writing first', 'You know what you’re paying before we start any work.'],
+  ['Everything stays in your name', 'Your website, your listing and your social accounts belong to you.'],
+  ['Buy only what you need', 'We start with what matters most right now. The rest can wait.'],
+  ['Plain English, always', 'You’ll know what we did and why, without the marketing talk.'],
+];
+---
+<Base title="D’Artist | Websites and marketing for service businesses" description="D’Artist takes care of the website, Google listing, social media, ads and follow-up for service businesses. Book a free call.">
+  <svg class="vh" aria-hidden="true"><filter id="soft" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/></filter><filter id="soft-s" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.8"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/></filter></svg>
+  <section class="hero navy" data-hero>
+    <div class="hero-slides">{slides.map(([n], i) => <div class:list={['hs', { on: i === 0 }]}><Photo name={n} eager={i === 0} /></div>)}</div>
+    <div class="wrap hero-in">
+      <h1 class="h-xl">You’re good at the work. Let people see&nbsp;it.</h1>
+      <div class="hero-side">
+        <p class="hero-for">Websites and marketing for<br /><span class="words"><span class="vh">service businesses</span>{slides.map(([, w], i) => <b aria-hidden="true" class:list={{ on: i === 0 }}>{w}</b>)}</span></p>
+        <div class="hero-act"><BookButton /><button class="pause" type="button" data-pause aria-label="Pause the photos"><i></i><i></i></button></div>
+      </div>
+    </div>
+    <p class="hero-word" aria-hidden="true"><i>D</i><i><span>’</span></i><i>A</i><i>r</i><i>t</i><i>i</i><i>s</i><i>t</i></p>
+  </section>
+
+  <section class="statement"><div class="wrap st-grid">
+    <div class="st-copy">
+      <p>Most of your work comes from referrals. Someone tells a friend, and that friend looks you up before they call.</p>
+      <p>If they find nothing, <strong>they call someone else. And you never even know it happened.</strong></p>
+    </div>
+    <div class="st-phone"><Photo name="counter" sizes="(min-width:800px) 40vw, 90vw" max={1400} class="st-bg" /><ListingPhone /></div>
+  </div></section>
+
+  <section class="trades" aria-labelledby="tr">
+    <div class="wrap"><h2 class="h-xl" id="tr" data-lines>If people book you,<br />this is for you</h2></div>
+    {rows.map((r) => <ul class="tr-row">{r.map(([n, l]) => <li><Photo name={n} sizes="(min-width:800px) 27vw, 68vw" max={900} /><span>{l}</span></li>)}</ul>)}
+  </section>
+
+  <section class="work-home"><div class="wrap">
+    <div class="sec-head"><h2 class="h-xl" data-lines>Sample<br />projects</h2><a class="link" href="/work/">See all the work</a></div>
+    <div class="work-grid">
+      {projects.slice(0, 4).map((p) => <a class="work-card" href={`/work/#${p.id}`} data-rise><ProjectVisual project={p} /><div class="work-cap"><strong>{p.name}</strong><span>{p.type}</span></div></a>)}
+    </div>
+  </div></section>
+
+  <section class="team red"><div class="wrap team-pin">
+    <div class="team-copy">
+      <h2 class="h-xl">One team.<br />Not four.</h2>
+      <p class="lead">Normally you’d need one person for the website, one for ads and one for social media. None of them talk to each other. Here, it’s one team, and you deal with Ali.</p>
+      <a class="btn btn-white" href="/about/"><span>How we work</span></a>
+    </div>
+    <div class="team-cards">
+      {cards.map(([n, q, w]) => <div class="t-card"><Photo name={n} sizes="22rem" max={900} /><q>{q}</q><b>{w}</b></div>)}
+      <div class="t-card us"><q>We’ve got all of it.</q><b>D’Artist</b></div>
+    </div>
+  </div></section>
+
+  <section class="svc"><div class="wrap svc-grid">
+    <h2 class="lead">Everything people check before they call you.</h2>
+    <ul class="svc-list">{services.map((s) => <li><a data-peek={s.id} href={`/services/#${s.id}`}><span>{s.name}</span><small>{s.line}</small></a></li>)}</ul>
+  </div>
+  <div class="peek" aria-hidden="true">{services.map((s) => <Photo name={peek[s.id]} sizes="24rem" max={900} />)}</div></section>
+
+  <section class="story"><div class="story-pin"><div class="story-panel navy">
+    <Photo name="ladder" class="story-bg" />
+    <div class="story-copy"><h2 class="h-xl">Stay on<br />the job</h2><p class="lead">New messages get a reply right away, even when your hands are full. We set it up once, and it runs on its own.</p></div>
+    <div class="thread">
+      <p class="msg in">Hi! My back gate won’t close. Can you take a look this week?</p>
+      <p class="msg out">Thanks for reaching out. Yes, we fix gates. Would Thursday at 10 work?</p>
+      <p class="msg in">Thursday is great.</p>
+      <p class="msg note"><span>Booked: gate repair</span><span>Thu, 10:00 AM</span></p>
+      <p class="msg out"><small>Wednesday</small>A quick reminder: we’ll see you tomorrow at 10.</p>
+    </div>
+  </div></div></section>
+
+  <section class="promises" data-slider aria-labelledby="pr">
+    <div class="wrap sec-head"><h2 class="h-xl" id="pr" data-lines>What you<br />can count on</h2>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
+    <div class="slider" tabindex="0" role="group" aria-label="Our promises">{promises.map(([t, b], i) => <article class="slide"><Photo name={['tape', 'garage', 'room', 'laptop'][i]} sizes="33rem" max={900} /><h3 class="h-lg">{t}</h3><p>{b}</p></article>)}</div>
+  </section>
+
+  <section class="zoom" aria-label="You fix it. You build it. We show it."><div class="zoom-pin">
+    <div class="zoom-layer"><Photo name="drillwall" /><p>You fix it</p></div>
+    <div class="zoom-layer"><Photo name="trainer" /><p>You build it</p></div>
+    <div class="zoom-layer last"><Photo name="salon" /><svg class="zoom-line" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-120 760C160 160 420 120 420 470S180 900 420 760 700 120 900 220 660 860 900 800 1240 200 1600 330" fill="none" stroke="currentColor" stroke-width="130" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="zoom-site"><ServiceVisual kind="website" /></div><p>We show it</p></div>
+  </div></section>
+
+  <Faq />
+  <CallToAction />
+</Base>

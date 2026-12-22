@@ -1,0 +1,53 @@
+# D’Artist website
+
+Agency website plus a separate booking page (`/book/`). Built with [Astro](https://astro.build), GSAP and Lenis. The build is plain HTML, CSS and JavaScript, so it runs on any web host.
+
+## Run it
+
+Needs Node 22.12 or newer.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # writes the finished site to dist/
+npm run build:pages   # preview for GitHub Pages, in dist-pages/
+```
+
+## Before going live
+
+Settings are in **`src/config/site.ts`**: contact email, video file, form URL and calendar. The WhatsApp number goes in a `.env` file as `WHATSAPP_NUMBER=` (country code and number, digits only). Fill those in, set `previewMode: false` and build. The build stops and names anything still missing.
+
+`previewMode: true` tells search engines not to index the site.
+
+When the final logo is ready, replace `src/components/Mark.astro`, the `.wordmark` text and `public/favicon.svg`. Ali should read `src/pages/legal.astro` before launch.
+
+## Booking page
+
+1. **Video.** WhatsApp and booking are visible but locked until `video.unlockPercent` has been watched. `src/scripts/booking/video.js` counts the parts actually played, so skipping ahead doesn’t unlock them. If the video can’t load, they unlock.
+2. **Choice and form.** The visitor picks WhatsApp or a call and fills in the short form. It is sent as a JSON POST to `form.submitUrl`:
+
+   ```json
+   { "name": "", "business": "", "location": "", "phone": "", "email": "", "website": "", "choice": "whatsapp or call",
+     "video": { "percent": 95, "seconds": 114, "duration": 120 }, "page": "", "submittedAt": "" }
+   ```
+
+   With the built-in picker, a second POST adds `requestedTime: { day, time, zone }`. The URL must accept JSON from the site’s domain (CORS). While `submitUrl` is empty nothing is sent anywhere.
+3. **WhatsApp** opens the number in `.env` with a short message ready.
+4. **Calendar.** `calendar.provider`: `request` is our own picker (Ali confirms by email). `calendly` needs `calendar.url`. `iframe` works for CyberFunnels, Cal.com or any page that can be framed; it can’t detect a finished booking.
+
+The video has to be a file (`.mp4`). `intro.mp4` is a silent stand-in until Ali’s video is ready.
+
+## Where things are
+
+| Folder | What |
+|---|---|
+| `src/config/site.ts` | Links and settings |
+| `src/data/` | Services, sample projects, questions |
+| `src/pages/` | One file per page |
+| `src/components/`, `src/layouts/` | Shared parts |
+| `src/scripts/` | Animation and booking code |
+| `src/styles/` | Colors, type, layout |
+
+Work shown in `src/data/work.ts` is sample projects. Don’t describe them as D’Artist clients.
+
+Photos: Unsplash License, see `src/assets/photos/CREDITS.md`. Font: Archivo (SIL Open Font License). GSAP: standard no-charge license.

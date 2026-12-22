@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoMark from '../components/PhotoMark.astro';
+import { site } from '../config/site';
+const email = site.contact.email;
+---
+<Base title="Privacy and terms | D’Artist" description="How D’Artist handles your details, and the terms for using this website and booking a call.">
+  <section class="page-hero navy"><PhotoMark class="page-photo" name="toolwall" alt="Tools hung on a workshop wall" eager /><div class="wrap"><h1 class="h-xl">Privacy and&nbsp;terms</h1><p class="lead">Last updated December 22, 2026</p></div></section>
+  <div class="wrap"><div class="prose">
+    <nav class="legal-nav" aria-label="On this page"><a class="btn btn-navy" href="#privacy"><span>Privacy policy</span></a><a class="btn btn-navy" href="#terms"><span>Terms and conditions</span></a></nav>
+    <p>This website is run by D’Artist, a digital agency based in Kolkata, India. “We” and “us” mean D’Artist. “You” means anyone who visits this website or books a call.</p>
+
+    <h2 class="h-lg" id="privacy">Privacy policy</h2>
+    <h3>What we collect</h3>
+    <ul><li>What you type into the booking form: your name, business name, city and state, phone number, email and, if you add it, your website or Facebook page.</li><li>The day and time you ask for, and your time zone.</li><li>How much of the video on the booking page you watched.</li><li>Basic technical records our hosting provider keeps to run the site safely, such as your IP address and browser type.</li></ul>
+    <p>Before your call, we also look at what anyone can see about your business online, such as your website, Google listing and social media pages.</p>
+    <h3>How we use it</h3>
+    <ul><li>To prepare for your call and hold it.</li><li>To contact you about the call and what we discussed.</li><li>To send you a price if you ask for one.</li><li>To keep the website working and safe.</li></ul>
+    <p>We don’t sell your details, and we don’t share them so that others can advertise to you.</p>
+    <h3>Who else handles it</h3>
+    <p>We use other companies to host this website, receive form entries, book calls and send messages, including WhatsApp if you choose to chat there. They handle your details for us and only for those jobs. We may also share details if the law requires it.</p>
+    <h3>Where it goes</h3>
+    <p>We’re based in India, so your details are used there. The companies we use may store them in other countries, including the United States.</p>
+    <h3>How long we keep it</h3>
+    <p>We keep your details while we’re talking with you or working for you, and after that only as long as we need them for our records or by law. You can ask us to delete them sooner.</p>
+    <h3>Storage in your browser</h3>
+    <p>The booking page remembers how much of the video you watched until you close the tab. This website doesn’t use advertising cookies. If we use an outside calendar on the booking page, that service may set its own cookies.</p>
+    <h3>Your choices</h3>
+    <p>You can ask us what details we have about you, and ask us to correct or delete them. You can also tell us to stop contacting you. {email ? <>Write to <a href={`mailto:${email}`}>{email}</a>.</> : <>Tell us on your call or reply to any message from us.</>}</p>
+    <h3>Children</h3>
+    <p>This website is for business owners. It isn’t meant for anyone under 18, and we don’t knowingly collect their details.</p>
+
+    <h2 class="h-lg" id="terms">Terms and conditions</h2>
+    <h3>Using this website</h3>
+    <p>By using this website, you agree to these terms. If you don’t agree, please don’t use it. Don’t try to break it, copy it as your own or use it for anything illegal.</p>
+    <h3>Booking a call</h3>
+    <p>The call is free, and you don’t have to buy anything. Please give correct details so we can reach you. Either of us can move or cancel the call.</p>
+    <h3>Prices and paid work</h3>
+    <p>Nothing on this website is a final price or a contract. If we work together, you get the price and what’s included in writing first. Work starts only after you accept it. That written agreement covers payment, timing, changes and cancellation, and it comes first if it says something different from this page.</p>
+    <h3>What stays yours</h3>
+    <p>Your website, Google listing and social media accounts stay in your name. Photos, logos and text you send us stay yours. You confirm that you’re allowed to use them, and you let us use them for your work.</p>
+    <h3>Results</h3>
+    <p>We can’t promise a certain number of calls, a position on Google or a certain income. Those depend on things we don’t control, such as your area, your competition and other companies’ rules.</p>
+    <h3>Sample projects</h3>
+    <p>The projects on this website are samples that show design and build quality. They are not a list of D’Artist clients. Names and logos in them belong to their owners.</p>
+    <h3>Other companies’ services</h3>
+    <p>Google, Facebook, Instagram, calendar tools and hosting companies have their own terms. We aren’t responsible for changes they make or for times when they don’t work.</p>
+    <h3>Our responsibility</h3>
+    <p>We try to keep this website correct and running, but we can’t promise it will always be free of mistakes. As far as the law allows, we aren’t responsible for losses that come from using this website. Nothing here limits rights that the law doesn’t let us limit.</p>
+    <h3>Law</h3>
+    <p>These terms follow the laws of India, and courts in Kolkata handle any dispute. You keep any consumer rights the law where you live gives you.</p>
+    <h3>Changes</h3>
+    <p>We may update this page. The date at the top shows when it last changed.</p>
+  </div></div>
+</Base>
