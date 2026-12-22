@@ -1,0 +1,1 @@
+function e(e,{url:t}){let n=document.createElement(`iframe`);n.src=t,n.title=`Pick a time for your call`,e.append(n)}export{e as mount};
