@@ -19,7 +19,7 @@ Settings are in **`src/config/site.ts`**: contact email, video file, form URL an
 
 Every build except `build:live` tells search engines not to index the site.
 
-When the final logo is ready, replace `src/components/Mark.astro`, the `.wordmark` text and `public/favicon.svg`. Ali should read `src/pages/legal.astro` before launch.
+The logo is `src/components/Logo.astro` and `public/favicon.svg` (option 1, chosen 23 December 2026). All its files are in `../logo/option-1/`. Ali should read `src/pages/legal.astro` before launch.
 
 ## Booking page
 

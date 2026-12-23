@@ -27,7 +27,7 @@ main:focus{outline:0}
 .lead{font-size:clamp(1.1rem,1.45vw,1.375rem);line-height:1.4;max-width:34ch;text-wrap:pretty}
 .navy em,.red em{font-style:normal}.navy em{color:var(--red-lit)}
 .wordmark{font-weight:900;font-stretch:75%;font-size:1.75rem;letter-spacing:-.02em;text-transform:uppercase;text-decoration:none;line-height:1}
-.wordmark span{color:var(--red-lit)}
+.wordmark{display:block}.logo{height:.8em;width:auto;overflow:visible}.logo .ap{fill:#ff3b4e;stroke:#ff3b4e}
 
 /* buttons */
 .btn{--bg:var(--red);--fg:#fff;--hv:var(--navy);--hf:#fff;display:inline-flex;align-items:center;gap:.7rem;position:relative;overflow:hidden;isolation:isolate;min-height:3.5rem;padding:.8rem 1.7rem;border:0;border-radius:var(--pill);background:var(--bg);color:var(--fg);font-weight:650;text-decoration:none;cursor:pointer;transition:color .35s var(--ease);white-space:nowrap}
@@ -43,7 +43,7 @@ main:focus{outline:0}
 /* header */
 .head{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:transform .45s var(--ease),background .3s,color .3s;view-transition-name:head}
 .head-in{display:flex;align-items:center;gap:2.5rem;height:5rem}
-.head.solid{background:#fff;color:var(--navy)}.head.solid .wordmark span{color:var(--red)}
+.head.solid{background:#fff;color:var(--navy)}.head.solid .ap{fill:var(--red);stroke:var(--red)}
 .head.up{transform:translateY(-100%)}.head:focus-within{transform:none}
 .nav{display:flex;gap:2.25rem;margin-left:clamp(1rem,8vw,9rem);margin-right:auto}
 .nav a{text-decoration:none;font-weight:520;padding:.6rem 0;background:linear-gradient(currentColor,currentColor) 0 85%/0 2px no-repeat;transition:background-size .35s var(--ease)}

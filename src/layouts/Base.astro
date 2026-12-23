@@ -2,6 +2,7 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import Countdown from '../components/Countdown.astro';
+import Logo from '../components/Logo.astro';
 import LaunchPopup from '../components/LaunchPopup.astro';
 import { site } from '../config/site';
 interface Props { title: string; description: string; bare?: boolean }
@@ -38,7 +39,7 @@ const year = new Date().getFullYear();
     <a class="skip" href="#main">Skip to content</a>
     <header class="head" data-head>
       <div class="wrap head-in">
-        <a class="wordmark" href="/" aria-label="D’Artist home">D<span>’</span>Artist</a>
+        <a class="wordmark" href="/" aria-label="D’Artist home"><Logo /></a>
         {!bare && <>
           <nav class="nav" aria-label="Main">{nav.map(([l, h]) => <a href={h} aria-current={here === h ? 'page' : undefined}>{l}</a>)}</nav>
           <a class="btn btn-red btn-sm" href="/book/"><span>Book a call</span></a>

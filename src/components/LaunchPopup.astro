@@ -1,11 +1,12 @@
 ---
 // "We just launched", shown once to each visitor for launch.popupDays days after launch.
+import Logo from './Logo.astro';
 import { site } from '../config/site';
 ---
 <dialog class="lp" data-popup data-at={site.launch.at} data-days={site.launch.popupDays} aria-labelledby="lp-t">
   <canvas aria-hidden="true"></canvas>
   <div class="lp-card">
-    <p class="wordmark">D<span>’</span>Artist</p>
+    <p class="wordmark"><Logo /><span class="vh">D’Artist</span></p>
     <h2 class="h-lg" id="lp-t">We just launched</h2>
     <p>Our website is open. Take a look around, or book a free call with Ali.</p>
     <div class="lp-act"><button class="btn btn-red" type="button" data-close><span>Look around</span></button><a class="btn btn-white" href="/book/"><span>Book a free call</span></a></div>
