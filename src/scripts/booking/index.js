@@ -155,7 +155,7 @@ async function openCalendar(lead) {
     calendarReady = true;
     try {
       await mountCalendar(settings.calendar.provider, box, {
-        url: settings.calendar.url,
+        ...settings.calendar,
         lead,
         onBooked,
         sendTime: (time) => submitLead(settings.submitUrl, { ...lead, requestedTime: time }),

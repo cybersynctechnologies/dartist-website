@@ -48,6 +48,10 @@ export const site = {
     provider: 'request' as 'request' | 'calendly' | 'iframe',
     /** The booking link. Not needed for 'request'. */
     url: '',
+    /** For 'request': the time zone selected at first (Eastern switches between EST and EDT by itself). */
+    timeZone: 'America/New_York',
+    /** For 'request': call times on weekdays, in the time zone above, 24-hour clock. */
+    times: ['9:00', '10:30', '12:00', '14:00', '15:30', '17:00'],
   },
 };
 

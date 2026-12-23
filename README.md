@@ -31,9 +31,9 @@ When the final logo is ready, replace `src/components/Mark.astro`, the `.wordmar
      "video": { "percent": 95, "seconds": 114, "duration": 120 }, "page": "", "submittedAt": "" }
    ```
 
-   With the built-in picker, a second POST adds `requestedTime: { day, time, zone }`. The URL must accept JSON from the site’s domain (CORS). While `submitUrl` is empty nothing is sent anywhere.
+   With the built-in picker, a second POST adds `requestedTime: { day, time, zone, startsAt }` (`startsAt` is the exact moment in UTC). The URL must accept JSON from the site’s domain (CORS). While `submitUrl` is empty nothing is sent anywhere.
 3. **WhatsApp** opens the number in `.env` with a short message ready.
-4. **Calendar.** `calendar.provider`: `request` is our own picker (Ali confirms by email). `calendly` needs `calendar.url`. `iframe` works for CyberFunnels, Cal.com or any page that can be framed; it can’t detect a finished booking.
+4. **Calendar.** `calendar.provider`: `request` is our own picker (Ali confirms by email). It starts in `calendar.timeZone` (US Eastern), visitors can change it, and `calendar.times` sets the open times. `calendly` needs `calendar.url`. `iframe` works for CyberFunnels, Cal.com or any page that can be framed; it can’t detect a finished booking.
 
 The video has to be a file (`.mp4`). `intro.mp4` is a silent stand-in until Ali’s video is ready.
 
