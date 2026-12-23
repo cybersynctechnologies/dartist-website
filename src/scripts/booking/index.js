@@ -22,7 +22,7 @@ function goTo(section) {
 /* video: both options stay locked until enough of it has been watched */
 let unlocked = false;
 let videoFailed = false;
-const watched = trackVideo(video, ({ percent }) => showProgress(percent));
+const watched = video ? trackVideo(video, ({ percent }) => showProgress(percent)) : () => ({ percent: 0, seconds: 0, duration: 0 });
 
 function showProgress(percent) {
   if (unlocked) return;
@@ -36,20 +36,22 @@ function unlock() {
   options.style.setProperty('--p', 1);
   options.removeAttribute('data-locked');
   $('title').textContent = 'How do you want to talk?';
-  $('status').textContent = videoFailed ? 'The video didn’t load, so you can go straight on.' : 'Thanks for watching. Choose one.';
+  $('status').textContent = !video ? 'Choose one.' : videoFailed ? 'The video didn’t load, so you can go straight on.' : 'Thanks for watching. Choose one.';
   choices.forEach((c) => c.removeAttribute('aria-disabled'));
 }
-play.addEventListener('click', () => video.play());
-video.addEventListener('play', () => { play.hidden = true; });
-video.addEventListener('ended', () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  if (unlocked) goTo(options);
-  else $('status').textContent = 'You skipped some parts. Watch those to open the options.';
-});
-// Never trap a visitor behind a video that can't play.
-video.addEventListener('error', () => { videoFailed = true; unlock(); });
-if (video.error) { videoFailed = true; unlock(); }
-showProgress(watched().percent);
+if (video) {
+  play.addEventListener('click', () => video.play());
+  video.addEventListener('play', () => { play.hidden = true; });
+  video.addEventListener('ended', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    if (unlocked) goTo(options);
+    else $('status').textContent = 'You skipped some parts. Watch those to open the options.';
+  });
+  // Never trap a visitor behind a video that can't play.
+  video.addEventListener('error', () => { videoFailed = true; unlock(); });
+  if (video.error) { videoFailed = true; unlock(); }
+  showProgress(watched().percent);
+} else unlock();
 
 /* choice */
 let choice = null;
@@ -60,7 +62,7 @@ choices.forEach((c) => c.addEventListener('click', () => {
     video.play().catch(() => { play.hidden = false; });
     return;
   }
-  video.pause();
+  video?.pause();
   choice = c.dataset.choose;
   choices.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
   $('submit-label').textContent = submitLabel();
@@ -142,7 +144,7 @@ function finish(title, text, whatsapp) {
 
 function openWhatsApp(lead) {
   if (!settings.whatsapp) { finish('Say hi to Ali', 'This is a preview. On the finished site, this opens WhatsApp with a short message ready.'); return; }
-  const text = `Hi Ali, I’m ${lead.name} from ${lead.business}. I watched your video and I’d like to talk.`;
+  const text = `Hi Ali, I’m ${lead.name} from ${lead.business}. ${video ? 'I watched your video and I’d like to talk.' : 'I’d like to talk.'}`;
   finish('Say hi to Ali', 'WhatsApp opens with a short message ready. Press send and Ali will reply there.', `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`);
 }
 
@@ -171,7 +173,11 @@ async function openCalendar(lead) {
   goTo($('time'));
 }
 function onBooked(request) {
-  if (settings.preview) finish('Preview only', 'No call was booked. On the finished site, Ali gets this request and confirms by email.');
+  if (settings.viaWhatsApp && request) {
+    const about = [`Business: ${sent.business}, ${sent.location}`, `Phone: ${sent.phone}`, `Email: ${sent.email}`, sent.website && `Website: ${sent.website}`].filter(Boolean).join('\n');
+    const text = `Hi Ali, I’m ${sent.name}. I’d like a call on ${request}.\n\n${about}`;
+    finish('One last step', `Send your request to Ali on WhatsApp: ${request}. The message is ready. He’ll confirm the time there.`, `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`);
+  } else if (settings.preview) finish('Preview only', 'No call was booked. On the finished site, Ali gets this request and confirms by email.');
   else if (request) finish('Request received', `You asked for ${request}. Ali will confirm by email.`);
   else finish('You’re booked', 'Ali will look you up before the call. Check your email for the details.');
 }

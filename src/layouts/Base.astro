@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
+import Countdown from '../components/Countdown.astro';
+import LaunchPopup from '../components/LaunchPopup.astro';
 import { site } from '../config/site';
 interface Props { title: string; description: string; bare?: boolean }
 const { title, description, bare = false } = Astro.props;
@@ -21,8 +23,18 @@ const year = new Date().getFullYear();
     <meta name="theme-color" content="#1c3f94" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+    {site.live && <script is:inline define:vars={{ at: site.launch.at }}>
+      // Before launch every page shows the countdown. Adding ?launched opens the site early in that tab.
+      let open = Date.now() >= Date.parse(at);
+      try {
+        if (/[?&]launched/.test(location.search)) sessionStorage.setItem('dartist-open', '1');
+        open ||= Boolean(sessionStorage.getItem('dartist-open'));
+      } catch { open ||= /[?&]launched/.test(location.search); }
+      if (!open) document.documentElement.classList.add('locked');
+    </script>}
   </head>
   <body class:list={{ bare }}>
+    {site.live && <div class="gate"><Countdown /></div>}
     <a class="skip" href="#main">Skip to content</a>
     <header class="head" data-head>
       <div class="wrap head-in">
@@ -51,5 +63,6 @@ const year = new Date().getFullYear();
       <div class="wrap foot-end"><span>© {year} D’Artist</span>{site.contact.email && <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>}<span>Kolkata, India</span><nav class="foot-legal" aria-label="Legal"><a href="/legal/#privacy">Privacy</a><a href="/legal/#terms">Terms</a></nav></div>
     </footer>
     <script>import '../scripts/main';</script>
+    <LaunchPopup />
   </body>
 </html>

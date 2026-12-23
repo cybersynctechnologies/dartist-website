@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import { site } from '../config/site';
+import { site, showVideo } from '../config/site';
 import '../styles/booking.css';
-const settings = { unlockPercent: site.video.unlockPercent, submitUrl: site.form.submitUrl, calendar: site.calendar, whatsapp: site.contact.whatsapp, preview: site.publicPreview };
+const settings = { unlockPercent: site.video.unlockPercent, submitUrl: site.form.submitUrl, calendar: site.calendar, whatsapp: site.contact.whatsapp, preview: site.publicPreview, viaWhatsApp: site.live && !site.form.submitUrl };
 const fields = [
   { n: 'name', l: 'Your name', ac: 'name', req: 'Enter your name.' },
   { n: 'business', l: 'Business name', ac: 'organization', req: 'Enter your business name, so Ali can look you up.' },
@@ -17,19 +17,20 @@ const options = [
   { id: 'call', t: 'Book a call', d: 'Pick a day and time that suits you.' },
 ];
 ---
-<Base title="Book a free call | D’Artist" description="Watch a short video, then chat with Ali on WhatsApp or book a free call." bare>
+<Base title="Book a free call | D’Artist" description={`${showVideo ? 'Watch a short video, then chat' : 'Chat'} with Ali on WhatsApp or book a free call.`} bare>
   <div class="bk" data-booking data-settings={JSON.stringify(settings)}>
     <section class="bk-top">
       <Photo name="counter" class="bk-photo" eager />
       <div class="wrap">
-        <h1 class="h-xl">Before you book a call, watch&nbsp;this</h1>
+        {!showVideo && <><h1 class="h-xl">Book a free&nbsp;call</h1><p class="lead">Chat with Ali on WhatsApp, or pick a time for a call.</p></>}
+        {showVideo && <><h1 class="h-xl">Before you book a call, watch&nbsp;this</h1>
         <p class="lead">It’s {site.video.lengthLabel}. Then you can chat with Ali or book your call.</p>
         <div class="bk-video" id="video">
           <video data-video controls playsinline preload="metadata" poster={site.video.poster} src={site.video.src} aria-label="Video: how D’Artist helps your business">
             {site.video.captions && <track kind="captions" srclang="en" label="English" src={site.video.captions} default />}
           </video>
           <button class="bk-play" type="button" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2.5v15l13-7.5z"/></svg><span>Play the video</span></button>
-        </div>
+        </div></>}
       </div>
     </section>
 

@@ -1,0 +1,23 @@
+---
+// The countdown screen. On the live build it covers every page until launch, then the page reloads open.
+import '../styles/launch.css';
+import Photo from './Photo.astro';
+import { site } from '../config/site';
+interface Props { next?: string }
+const { next } = Astro.props;
+---
+<section class="ln navy" data-countdown={site.launch.at} aria-label="Countdown">
+  <Photo name="hero" class="ln-photo" eager />
+  <div class="wrap ln-in">
+    <p class="wordmark">D<span>’</span>Artist</p>
+    <div class="ln-mid">
+      <p class="h-xl">We open {site.launch.label}</p>
+      <div class="ln-clock" role="timer" aria-label={`Countdown to ${site.launch.label}`} hidden>
+        {['days', 'hours', 'minutes', 'seconds'].map((u) => <div><b data-u={u}>00</b><span>{u}</span></div>)}
+      </div>
+    </div>
+    <p class="ln-foot">Websites, Google, social media, ads and follow-up for service&nbsp;businesses.</p>
+  </div>
+  {next && <a href={next} data-next hidden>Open the website</a>}
+</section>
+<script>import '../scripts/countdown.js';</script>

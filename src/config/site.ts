@@ -4,25 +4,24 @@
  */
 /** Public preview build (`npm run build:pages`): no phone number, and the form says nothing is sent. */
 const publicPreview = Boolean(process.env.PAGES_PREVIEW);
+/** The real website (`npm run build:live`): locked behind the countdown until launch.at, then it opens by itself. */
+const live = Boolean(process.env.LIVE);
 
 export const site = {
   publicPreview,
+  live,
 
   name: 'D’Artist',
 
-  /**
-   * true  = for review: search engines are blocked and the form sends nothing if submitUrl is empty.
-   * false = for going live. The build stops if a required value is still missing,
-   *         so the site can't go live with a form that sends nowhere.
-   */
-  previewMode: true,
+  /** For review: search engines are blocked and the form sends nothing if submitUrl is empty. */
+  previewMode: !live,
 
-  /** Launch day: midnight US Eastern. Used by the countdown page and the "Just launched" note on the home page. */
+  /** Launch: midnight US Eastern. LAUNCH_AT is only for testing. */
   launch: {
-    at: '2027-01-01T00:00:00-05:00',
+    at: process.env.LAUNCH_AT ?? '2027-01-01T00:00:00-05:00',
     label: 'January 1',
-    /** How many days the home page says "Just launched". */
-    noteDays: 14,
+    /** How many days new visitors see the "We just launched" pop-up. */
+    popupDays: 7,
   },
 
   contact: {
@@ -33,6 +32,8 @@ export const site = {
   },
 
   video: {
+    /** Set to true when Ali's real video is in place. Until then the live site leaves the video out. */
+    ready: false,
     /** File in public/, or a full https link to an .mp4. */
     src: '/video/intro.mp4',
     poster: '/video/intro.jpg',
@@ -44,7 +45,7 @@ export const site = {
   },
 
   form: {
-    /** URL that receives each lead as a JSON POST. See README for the fields. */
+    /** URL that receives each lead as a JSON POST. See README for the fields. While empty, the live site sends call requests by WhatsApp. */
     submitUrl: '',
   },
 
@@ -63,11 +64,12 @@ export const site = {
   },
 };
 
+/** The stand-in video is only ever shown in previews. */
+export const showVideo = site.video.ready || site.previewMode;
+
 if (!site.previewMode) {
   const missing = [
     !site.contact.whatsapp && 'WHATSAPP_NUMBER in .env',
-    site.video.src === '/video/intro.mp4' && 'video.src',
-    !site.form.submitUrl && 'form.submitUrl',
     site.calendar.provider !== 'request' && !site.calendar.url && 'calendar',
   ].filter(Boolean);
   if (missing.length) {

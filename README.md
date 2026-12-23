@@ -15,9 +15,9 @@ npm run build:pages   # preview for GitHub Pages, in dist-pages/
 
 ## Before going live
 
-Settings are in **`src/config/site.ts`**: contact email, video file, form URL and calendar. The WhatsApp number goes in a `.env` file as `WHATSAPP_NUMBER=` (country code and number, digits only). Fill those in, set `previewMode: false` and build. The build stops and names anything still missing.
+Settings are in **`src/config/site.ts`**: contact email, video file, form URL and calendar. The WhatsApp number goes in a `.env` file as `WHATSAPP_NUMBER=` (country code and number, digits only). Set `video.ready: true` once the real video is in place.
 
-`previewMode: true` tells search engines not to index the site.
+Every build except `build:live` tells search engines not to index the site.
 
 When the final logo is ready, replace `src/components/Mark.astro`, the `.wordmark` text and `public/favicon.svg`. Ali should read `src/pages/legal.astro` before launch.
 
@@ -37,15 +37,17 @@ When the final logo is ready, replace `src/components/Mark.astro`, the `.wordmar
 
 The video has to be a file (`.mp4`). `intro.mp4` is a silent stand-in until Ali’s video is ready.
 
-## Launch day
+## Launch
 
-`launch.at` in `src/config/site.ts` is the launch time (January 1, 2027, midnight US Eastern).
+`npm run build:live` writes `dist-live/`: the whole website, ready to upload. It launches by itself.
 
-- **Before launch:** `npm run build:launch` writes `dist-launch/`, which holds only the countdown page. Upload it to the domain. At zero it changes to “We just launched”.
-- **On launch day:** upload the full `dist/` in its place. The home page says “We just launched” for `launch.noteDays` days.
-- To see the launch-day version early, add `?launched` to the address.
+- **Until `launch.at`** (January 1, 2027, midnight US Eastern) every page shows a countdown.
+- **At that moment** the site opens and the countdown is gone. For `launch.popupDays` days, each new visitor sees “We just launched” once.
+- To check the open site early, add `?launched` to the address. It stays open in that tab.
+- The countdown runs in the browser, so someone technical could look behind it. Don’t put secrets on the site.
+- While `video.ready` is false, the booking page has no video. While `form.submitUrl` is empty, call requests go to Ali by WhatsApp.
 
-`/logos/` shows the logo options and is only in the `build:pages` preview. Delete `src/pages/logos.astro` and `public/logos/` once one is chosen.
+`/logos/` (logo options) and `/launch/` (the countdown on its own) are only in the `build:pages` preview. Delete `src/pages/logos.astro` and `public/logos/` once one is chosen.
 
 ## Where things are
 

@@ -1,63 +1,16 @@
 ---
-// Countdown page. `npm run build:launch` publishes only this page, so nothing unfinished goes online.
+// Shows the countdown on its own, for review. Only the preview build keeps this page.
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
-import '../styles/launch.css';
-import Photo from '../components/Photo.astro';
+import Countdown from '../components/Countdown.astro';
 import { site } from '../config/site';
-const only = Boolean(process.env.LAUNCH_ONLY);
-const units = ['days', 'hours', 'minutes', 'seconds'];
 ---
 <!doctype html>
 <html lang="en-US">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>D’Artist | Opening {site.launch.label}</title>
-    <meta name="description" content="Websites, Google, social media, ads and follow-up for service businesses." />
-    {!only && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#1c3f94" />
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>D’Artist | Opening {site.launch.label}</title><meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body>
-    <main class="ln navy" data-launch={site.launch.at}>
-      <Photo name="hero" class="ln-photo" eager />
-      <div class="wrap ln-in">
-        <p class="wordmark">D<span>’</span>Artist</p>
-        <div class="ln-mid">
-          <h1 class="h-xl" data-ln-title>We open {site.launch.label}</h1>
-          <div class="ln-clock" data-ln-clock role="timer" aria-label={`Countdown to ${site.launch.label}`} hidden>
-            {units.map((u) => <div><b data-u={u}>00</b><span>{u}</span></div>)}
-          </div>
-          <p class="lead" data-ln-after hidden>{only ? 'Thanks for being here on day one. The full website will be on this page shortly.' : 'Thanks for being here on day one.'}</p>
-          {!only && <a class="btn btn-white" href="/" data-ln-go hidden><span>See the website</span></a>}
-        </div>
-        <p class="ln-foot">Websites, Google, social media, ads and follow-up for service&nbsp;businesses.</p>
-      </div>
-    </main>
-    <script>
-      const root = document.querySelector<HTMLElement>('[data-launch]')!;
-      const $ = (n: string) => root.querySelector<HTMLElement>(`[data-ln-${n}]`);
-      const at = Date.parse(root.dataset.launch!);
-      const show = location.search.includes('launched'); // to see the launch-day version early
-      let timer = 0;
-      function tick() {
-        const left = Math.max(0, Math.ceil((at - Date.now()) / 1000));
-        if (!left || show) {
-          clearInterval(timer);
-          document.title = 'D’Artist | We just launched';
-          $('title')!.textContent = 'We just launched';
-          $('clock')!.hidden = true;
-          $('after')!.hidden = false;
-          $('go')?.removeAttribute('hidden');
-          return;
-        }
-        const v: Record<string, number> = { days: Math.floor(left / 86400), hours: Math.floor(left / 3600) % 24, minutes: Math.floor(left / 60) % 60, seconds: left % 60 };
-        for (const k in v) root.querySelector(`[data-u=${k}]`)!.textContent = String(v[k]).padStart(2, '0');
-        $('clock')!.hidden = false;
-      }
-      timer = window.setInterval(tick, 1000);
-      tick();
-    </script>
-  </body>
+  <body><main><Countdown next="/?launched" /></main></body>
 </html>

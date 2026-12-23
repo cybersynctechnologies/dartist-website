@@ -7,7 +7,6 @@ import ListingPhone from '../components/ListingPhone.astro';
 import ProjectVisual from '../components/ProjectVisual.astro';
 import Faq from '../components/Faq.astro';
 import CallToAction from '../components/CallToAction.astro';
-import { site } from '../config/site';
 import { projects } from '../data/work';
 import { services } from '../data/services';
 const slides = [['hero', 'handymen'], ['salon', 'salons'], ['wrench', 'garages'], ['groomer', 'pet groomers'], ['cleaner', 'cleaners']];
@@ -29,7 +28,6 @@ const promises = [
   <section class="hero navy" data-hero>
     <div class="hero-slides">{slides.map(([n], i) => <div class:list={['hs', { on: i === 0 }]}><Photo name={n} eager={i === 0} /></div>)}</div>
     <div class="wrap hero-in">
-      <p class="just" data-just={site.launch.at} data-days={site.launch.noteDays} hidden>We just launched</p>
       <h1 class="h-xl">You’re good at the work. Let people see&nbsp;it.</h1>
       <div class="hero-side">
         <p class="hero-for">Websites and marketing for<br /><span class="words"><span class="vh">service businesses</span>{slides.map(([, w], i) => <b aria-hidden="true" class:list={{ on: i === 0 }}>{w}</b>)}</span></p>
@@ -101,11 +99,6 @@ const promises = [
     <div class="zoom-layer last"><Photo name="salon" /><svg class="zoom-line" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-120 760C160 160 420 120 420 470S180 900 420 760 700 120 900 220 660 860 900 800 1240 200 1600 330" fill="none" stroke="currentColor" stroke-width="130" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="zoom-site"><ServiceVisual kind="website" /></div><p>We show it</p></div>
   </div></section>
 
-  <script>
-    const note = document.querySelector<HTMLElement>('[data-just]')!;
-    const since = Date.now() - Date.parse(note.dataset.just!);
-    note.hidden = !(location.search.includes('launched') || (since >= 0 && since < Number(note.dataset.days) * 864e5));
-  </script>
   <Faq />
   <CallToAction />
 </Base>

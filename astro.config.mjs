@@ -1,4 +1,4 @@
-import { copyFile, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
@@ -11,7 +11,13 @@ const prefixLinks = {
   hooks: {
     'astro:build:done': async ({ dir }) => {
       const root = fileURLToPath(dir);
-      if (!process.env.PAGES_PREVIEW) await rm(`${root}logos`, { recursive: true, force: true }); // logo options are for review only
+      const drop = process.env.PAGES_PREVIEW ? [] : ['logos', 'launch']; // for review only
+      if (process.env.LIVE) {
+        if (!(await readFile(`${root}book/index.html`, 'utf8')).includes('<video')) drop.push('video');
+        // Always fetch fresh pages, so visitors get the open site at launch and later updates right away
+        await writeFile(`${root}.htaccess`, 'ErrorDocument 404 /404.html\n<IfModule mod_headers.c>\n  <FilesMatch "\\.html$">\n    Header set Cache-Control "no-cache"\n  </FilesMatch>\n</IfModule>\n');
+      }
+      for (const d of drop) await rm(root + d, { recursive: true, force: true });
       if (!base) return;
       const fix = (url) => (url.startsWith('/') && !url.startsWith('//') && url !== base && !url.startsWith(`${base}/`) ? base + url : url);
       for (const f of await readdir(root, { recursive: true })) {
@@ -25,28 +31,10 @@ const prefixLinks = {
   },
 };
 
-// `npm run build:launch`: keep only the countdown page and the files it uses.
-const launchOnly = {
-  name: 'launch-only',
-  hooks: {
-    'astro:build:done': async ({ dir }) => {
-      if (!process.env.LAUNCH_ONLY) return;
-      const root = fileURLToPath(dir);
-      let used = await readFile(`${root}launch/index.html`, 'utf8');
-      const files = [];
-      for (const f of await readdir(root, { recursive: true })) if ((await stat(root + f)).isFile()) files.push(f);
-      const name = (f) => f.split('/').pop();
-      for (const f of files) if (/\.(css|js)$/.test(f) && used.includes(name(f))) used += await readFile(root + f, 'utf8');
-      await copyFile(`${root}launch/index.html`, `${root}index.html`);
-      for (const f of files) if (f !== 'index.html' && (f.endsWith('.html') || !used.includes(name(f)))) await rm(root + f);
-    },
-  },
-};
-
 export default defineConfig({
   output: 'static',
   base: base || undefined,
   build: { format: 'directory' },
   devToolbar: { enabled: false },
-  integrations: [prefixLinks, launchOnly],
+  integrations: [prefixLinks],
 });

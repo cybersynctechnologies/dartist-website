@@ -10,7 +10,7 @@
     "dev": "astro dev --port 4321",
     "build": "astro build",
     "build:pages": "BASE_PATH=/dartist-website PAGES_PREVIEW=1 astro build --outDir dist-pages",
-    "build:launch": "LAUNCH_ONLY=1 astro build --outDir dist-launch",
+    "build:live": "LIVE=1 astro build --outDir dist-live",
     "preview": "astro preview --port 4321"
   },
   "dependencies": {
