@@ -17,6 +17,14 @@ export const site = {
    */
   previewMode: true,
 
+  /** Launch day: midnight US Eastern. Used by the countdown page and the "Just launched" note on the home page. */
+  launch: {
+    at: '2027-01-01T00:00:00-05:00',
+    label: 'January 1',
+    /** How many days the home page says "Just launched". */
+    noteDays: 14,
+  },
+
   contact: {
     /** Shown on the contact page, legal page and footer. Hidden while empty. */
     email: '',

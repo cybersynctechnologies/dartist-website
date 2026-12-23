@@ -37,6 +37,16 @@ When the final logo is ready, replace `src/components/Mark.astro`, the `.wordmar
 
 The video has to be a file (`.mp4`). `intro.mp4` is a silent stand-in until Ali’s video is ready.
 
+## Launch day
+
+`launch.at` in `src/config/site.ts` is the launch time (January 1, 2027, midnight US Eastern).
+
+- **Before launch:** `npm run build:launch` writes `dist-launch/`, which holds only the countdown page. Upload it to the domain. At zero it changes to “We just launched”.
+- **On launch day:** upload the full `dist/` in its place. The home page says “We just launched” for `launch.noteDays` days.
+- To see the launch-day version early, add `?launched` to the address.
+
+`/logos/` shows the logo options and is only in the `build:pages` preview. Delete `src/pages/logos.astro` and `public/logos/` once one is chosen.
+
 ## Where things are
 
 | Folder | What |

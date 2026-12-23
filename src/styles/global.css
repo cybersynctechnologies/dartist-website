@@ -283,3 +283,4 @@ html:not(.motion) .tr-row{width:auto;overflow-x:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 .btn-navy{--bg:var(--navy);--hv:var(--red)}.prose h3{font-size:1.3rem;margin-top:1.2rem;line-height:1.2}
+.just{position:absolute;left:var(--gut);bottom:100%;margin-bottom:1rem;padding:.55rem 1.1rem;border-radius:var(--pill);background:var(--red);color:#fff;font-weight:650}.just[hidden]{display:none}

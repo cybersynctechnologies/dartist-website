@@ -1,0 +1,46 @@
+---
+// The three logo options, for review. Only the preview build keeps this page. Delete it once a logo is chosen.
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+const options = [
+  ['Bold name', 'Your name in heavy letters with a red apostrophe. It’s the closest to the website you’ve seen.'],
+  ['D badge', 'The apostrophe sits inside the D, so you get a small badge for profile pictures as well as the full name.'],
+  ['Paintbrush', 'The I is a paintbrush. It plays on the word artist and has the most personality.'],
+];
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>D’Artist | Logo options</title><meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="wrap lg">
+      <header><h1 class="h-lg">Three logo options</h1><p class="lead">Tell us 1, 2 or 3, and anything you’d like changed.</p></header>
+      {options.map(([t, d], i) => { const p = `/logos/option-${i + 1}/`; return <section>
+        <div class="lg-h"><h2 class="h-md">{i + 1}. {t}</h2><p>{d}</p></div>
+        <div class="lg-g">
+          <div class="big"><img src={`${p}logo.svg`} alt={`Option ${i + 1} on white`} /></div>
+          <div class="blue"><img src={`${p}logo-on-blue.svg`} alt={`Option ${i + 1} on blue`} /></div>
+          <div class="ic"><img src={`${p}icon.svg`} alt={`Option ${i + 1} as a profile picture`} /><img src={`${p}icon.svg`} alt="" /><img src={`${p}icon.svg`} alt="" /></div>
+          <div class="one"><img src={`${p}logo-one-colour.svg`} alt={`Option ${i + 1} in one colour`} /></div>
+        </div>
+      </section>; })}
+    </main>
+  </body>
+</html>
+<style>
+  .lg{padding-block:clamp(2rem,4vw,3.5rem);max-width:82rem;display:grid;gap:clamp(2.5rem,5vw,4rem)}
+  header{display:grid;gap:.6rem}header .lead{max-width:none}
+  section{display:grid;gap:1.25rem;break-inside:avoid}
+  .lg-h{display:grid;gap:.35rem}.lg-h p{color:var(--slate);max-width:62ch}
+  .lg-g{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem}
+  .lg-g>div{border-radius:var(--r);display:grid;place-items:center;padding:1.5rem;min-height:9rem;border:1px solid var(--line)}
+  .lg-g img{width:100%}.lg-g .big{min-height:17rem}.lg-g .big img{max-width:40rem}
+  .lg-g .blue{background:var(--navy);border:0}
+  .lg-g .ic{display:flex;justify-content:center;gap:1.5rem}.ic img:nth-child(1){width:6.5rem}.ic img:nth-child(2){width:3.5rem}.ic img:nth-child(3){width:1.75rem}
+  .one img{max-width:15rem}
+  @media(max-width:700px){.lg-g{grid-template-columns:1fr}.lg-g .big{min-height:9rem}}
+  @media print{@page{size:297mm 210mm;margin:0}.lg{display:block;padding:0;max-width:none}*{print-color-adjust:exact}header{display:none}section{height:210mm;padding:14mm;align-content:center;break-after:page}section:last-child{break-after:auto}.lg-g{grid-template-columns:1.6fr 1fr}.lg-g .big{min-height:75mm}}
+</style>
